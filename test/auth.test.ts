@@ -15,7 +15,7 @@ describe('rotas de autenticação', () => {
   it('registra uma conta', async () => {
     const response = await app.inject({
       method: 'POST',
-      url: '/user/register',
+      url: '/auth/register',
       payload: { name: 'Ana Silva', email: 'ana@example.com', password: 'SenhaSegura123!', document: '52998224725' },
     })
     expect(response.statusCode).toBe(201)
@@ -23,7 +23,7 @@ describe('rotas de autenticação', () => {
   })
 
   it('valida cadastro inválido', async () => {
-    const response = await app.inject({ method: 'POST', url: '/user/register', payload: {} })
+    const response = await app.inject({ method: 'POST', url: '/auth/register', payload: {} })
     expect(response.statusCode).toBe(400)
   })
 
@@ -35,7 +35,7 @@ describe('rotas de autenticação', () => {
   ])('rejeita senha %s', async (_description, password) => {
     const response = await app.inject({
       method: 'POST',
-      url: '/user/register',
+      url: '/auth/register',
       payload: { name: 'Ana Silva', email: 'ana@example.com', password, document: '52998224725' },
     })
     expect(response.statusCode).toBe(400)
@@ -43,14 +43,14 @@ describe('rotas de autenticação', () => {
   })
 
   it('verifica a conta', async () => {
-    const response = await app.inject({ method: 'GET', url: '/user/verify?email=ana@example.com&code=12345' })
+    const response = await app.inject({ method: 'GET', url: '/auth/verify?email=ana@example.com&code=12345' })
     expect(response.statusCode).toBe(200)
     expect(accountService.verifyAccount).toHaveBeenCalledWith('ana@example.com', '12345')
   })
 
   it('reenvia a verificação', async () => {
     const response = await app.inject({
-      method: 'POST', url: '/user/resend-verification', payload: { email: 'ana@example.com' },
+      method: 'POST', url: '/auth/resend-verification', payload: { email: 'ana@example.com' },
     })
     expect(response.statusCode).toBe(200)
     expect(accountService.resendVerification).toHaveBeenCalledWith('ana@example.com')
@@ -58,7 +58,7 @@ describe('rotas de autenticação', () => {
 
   it('realiza login', async () => {
     const response = await app.inject({
-      method: 'POST', url: '/user/login', payload: { email: 'ana@example.com', password: 'SenhaSegura123!' },
+      method: 'POST', url: '/auth/login', payload: { email: 'ana@example.com', password: 'SenhaSegura123!' },
     })
     expect(response.statusCode).toBe(200)
     expect(response.json().token).toBe('token')
@@ -66,7 +66,7 @@ describe('rotas de autenticação', () => {
 
   it('rejeita login inválido', async () => {
     const response = await app.inject({
-      method: 'POST', url: '/user/login', payload: { email: 'email-invalido', password: '' },
+      method: 'POST', url: '/auth/login', payload: { email: 'email-invalido', password: '' },
     })
     expect(response.statusCode).toBe(400)
     expect(accountService.login).not.toHaveBeenCalled()
@@ -74,7 +74,7 @@ describe('rotas de autenticação', () => {
 
   it('rejeita código de verificação inválido', async () => {
     const response = await app.inject({
-      method: 'GET', url: '/user/verify?email=ana@example.com&code=1234',
+      method: 'GET', url: '/auth/verify?email=ana@example.com&code=1234',
     })
     expect(response.statusCode).toBe(400)
     expect(accountService.verifyAccount).not.toHaveBeenCalled()

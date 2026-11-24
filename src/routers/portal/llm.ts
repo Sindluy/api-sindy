@@ -1,7 +1,7 @@
 import { type FastifyInstance } from "fastify";
-import Services from "../services/index.ts";
-import { ACL, acl } from "../middleware/acl.ts";
-import { authenticate } from "../middleware/auth.ts";
+import Services from "../../services/index.ts";
+import { ACL, acl } from "../../middleware/acl.ts";
+import { authenticate } from "../../middleware/auth.ts";
 
 const Service = new Services();
 
@@ -10,7 +10,7 @@ const Routers = (server: FastifyInstance) => {
     "/chat",
     {
       onRequest: [authenticate],
-      preHandler: [acl(ACL.main.chat)],
+      preHandler: [acl(ACL.llm.chat)],
       schema: {
         body: {
           type: "object",
@@ -42,7 +42,7 @@ const Routers = (server: FastifyInstance) => {
         );
         return reply.send(response);
       } catch (error) {
-        console.error("Error handling /chat request:", error);
+        console.error("Error handling /llm/chat request:", error);
         return reply.code(500);
       }
     },
