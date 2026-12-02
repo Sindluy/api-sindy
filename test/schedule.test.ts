@@ -23,7 +23,7 @@ describe('reservas do condomínio', () => {
   it('registra como responsável o usuário que fez a própria reserva', async () => {
     const response = await app.inject({
       method: 'POST',
-      url: '/condominium/1/schedules',
+      url: '/portal/condominium/1/schedules',
       headers: authHeaders([{ condominiumId: 1, userId: 1, role: 'morador' }]),
       payload: { amenityId: 1, reservationDate },
     })
@@ -43,7 +43,7 @@ describe('reservas do condomínio', () => {
 
     const response = await app.inject({
       method: 'POST',
-      url: '/condominium/1/schedules',
+      url: '/portal/condominium/1/schedules',
       headers: authHeaders([{ condominiumId: 1, userId: 1, role: 'sindico' }]),
       payload: { amenityId: 1, reservationDate, forUserId: 2 },
     })
@@ -61,7 +61,7 @@ describe('reservas do condomínio', () => {
 
     const response = await app.inject({
       method: 'POST',
-      url: '/condominium/1/schedules',
+      url: '/portal/condominium/1/schedules',
       headers: authHeaders([{ condominiumId: 1, userId: 1, role: 'morador' }]),
       payload: { amenityId: 1, reservationDate },
     })
@@ -74,7 +74,7 @@ describe('reservas do condomínio', () => {
 
     const response = await app.inject({
       method: 'POST',
-      url: '/condominium/1/schedules',
+      url: '/portal/condominium/1/schedules',
       headers: authHeaders([{ condominiumId: 1, userId: 1, role: 'morador' }]),
       payload: { amenityId: 1, reservationDate },
     })
@@ -85,7 +85,7 @@ describe('reservas do condomínio', () => {
   it('impede o morador de reservar para outro membro', async () => {
     const response = await app.inject({
       method: 'POST',
-      url: '/condominium/1/schedules',
+      url: '/portal/condominium/1/schedules',
       headers: authHeaders([{ condominiumId: 1, userId: 1, role: 'morador' }]),
       payload: { amenityId: 1, reservationDate, forUserId: 2 },
     })
@@ -101,7 +101,7 @@ describe('reservas do condomínio', () => {
 
     const response = await app.inject({
       method: 'POST',
-      url: '/condominium/1/schedules',
+      url: '/portal/condominium/1/schedules',
       headers: authHeaders([{ condominiumId: 1, userId: 1, role: 'sindico' }]),
       payload: { amenityId: 1, reservationDate, forUserId: 2 },
     })
@@ -115,7 +115,7 @@ describe('reservas do condomínio', () => {
 
     const response = await app.inject({
       method: 'PATCH',
-      url: '/condominium/1/schedules/5',
+      url: '/portal/condominium/1/schedules/5',
       headers: authHeaders([{ condominiumId: 1, userId: 2, role: 'morador' }]),
       payload: { active: false },
     })
@@ -133,7 +133,7 @@ describe('reservas do condomínio', () => {
 
     const response = await app.inject({
       method: 'PATCH',
-      url: '/condominium/1/schedules/5',
+      url: '/portal/condominium/1/schedules/5',
       headers: authHeaders([{ condominiumId: 1, userId: 1, role: 'sindico' }]),
       payload: { active: false },
     })
@@ -152,7 +152,7 @@ describe('reservas do condomínio', () => {
 
     const response = await app.inject({
       method: 'PATCH',
-      url: '/condominium/1/schedules/5',
+      url: '/portal/condominium/1/schedules/5',
       headers: authHeaders([{ condominiumId: 1, userId: 1, role: 'morador' }]),
       payload: { reservationDate: reservationDate },
     })
@@ -171,7 +171,7 @@ describe('reservas do condomínio', () => {
 
     const response = await app.inject({
       method: 'PATCH',
-      url: '/condominium/1/schedules/5',
+      url: '/portal/condominium/1/schedules/5',
       headers: authHeaders([{ condominiumId: 1, userId: 1, role: 'morador' }]),
       payload: { active: true },
     })

@@ -31,7 +31,7 @@ describe('rotas de avisos', () => {
 
     const response = await app.inject({
       method: 'GET',
-      url: '/announcements?condominiumId=1',
+      url: '/portal/announcements?condominiumId=1',
       headers: authHeaders([{ condominiumId: 1, userId: 1, role: 'morador' }]),
     })
 
@@ -43,7 +43,7 @@ describe('rotas de avisos', () => {
   it('permite que responsáveis consultem avisos desativados', async () => {
     const response = await app.inject({
       method: 'GET',
-      url: '/announcements?condominiumId=1&includeInactive=true',
+      url: '/portal/announcements?condominiumId=1&includeInactive=true',
       headers: authHeaders([{ condominiumId: 1, userId: 1, role: 'sindico' }]),
     })
 
@@ -54,7 +54,7 @@ describe('rotas de avisos', () => {
   it('impede moradores de consultarem avisos desativados', async () => {
     const response = await app.inject({
       method: 'GET',
-      url: '/announcements?condominiumId=1&includeInactive=true',
+      url: '/portal/announcements?condominiumId=1&includeInactive=true',
       headers: authHeaders([{ condominiumId: 1, userId: 1, role: 'morador' }]),
     })
 
@@ -65,7 +65,7 @@ describe('rotas de avisos', () => {
   it('rejeita consulta de avisos de outro condominio', async () => {
     const response = await app.inject({
       method: 'GET',
-      url: '/announcements?condominiumId=2',
+      url: '/portal/announcements?condominiumId=2',
       headers: authHeaders([{ condominiumId: 1, userId: 1, role: 'morador' }]),
     })
 
@@ -76,7 +76,7 @@ describe('rotas de avisos', () => {
   it.each(['sindico', 'funcionario'] as const)('permite que %s publique um aviso com autoria do token', async (role) => {
     const response = await app.inject({
       method: 'POST',
-      url: '/announcements',
+      url: '/portal/announcements',
       headers: authHeaders([{ condominiumId: 1, userId: 1, role }]),
       payload: {
         condominiumId: 1,
@@ -109,7 +109,7 @@ describe('rotas de avisos', () => {
   it.each(['morador', 'admin'] as const)('impede que %s publique avisos', async (role) => {
     const response = await app.inject({
       method: 'POST',
-      url: '/announcements',
+      url: '/portal/announcements',
       headers: authHeaders([{ condominiumId: 1, userId: 1, role }]),
       payload: {
         condominiumId: 1,
@@ -125,7 +125,7 @@ describe('rotas de avisos', () => {
   it('rejeita dados inválidos ao criar aviso', async () => {
     const response = await app.inject({
       method: 'POST',
-      url: '/announcements',
+      url: '/portal/announcements',
       headers: authHeaders([{ condominiumId: 1, userId: 1, role: 'sindico' }]),
       payload: { condominiumId: 1, title: ' ', message: '' },
     })
@@ -137,7 +137,7 @@ describe('rotas de avisos', () => {
   it.each(['sindico', 'funcionario'] as const)('permite que %s desative aviso do proprio condominio', async (role) => {
     const response = await app.inject({
       method: 'PATCH',
-      url: '/announcements/5/deactivate',
+      url: '/portal/announcements/5/deactivate',
       headers: authHeaders([{ condominiumId: 1, userId: 1, role }]),
       payload: { condominiumId: 1 },
     })
@@ -150,7 +150,7 @@ describe('rotas de avisos', () => {
   it('impede moradores de desativarem avisos', async () => {
     const response = await app.inject({
       method: 'PATCH',
-      url: '/announcements/5/deactivate',
+      url: '/portal/announcements/5/deactivate',
       headers: authHeaders([{ condominiumId: 1, userId: 1, role: 'morador' }]),
       payload: { condominiumId: 1 },
     })
