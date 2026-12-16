@@ -9,42 +9,42 @@ export type AclRoute = {
 
 export const ACL = {
   root: { url: '/', type: 'public', roles: [] },
-  user: {
-    register: { url: '/user/register', type: 'public', roles: [] },
-    verify: { url: '/user/verify', type: 'public', roles: [] },
-    resendVerification: { url: '/user/resend-verification', type: 'public', roles: [] },
-    login: { url: '/user/login', type: 'public', roles: [] },
+  auth: {
+    register: { url: '/auth/register', type: 'public', roles: [] },
+    verify: { url: '/auth/verify', type: 'public', roles: [] },
+    resendVerification: { url: '/auth/resend-verification', type: 'public', roles: [] },
+    login: { url: '/auth/login', type: 'public', roles: [] },
   },
-  main: {
+  llm: {
     chat: {
-      url: '/main/chat',
+      url: '/portal/llm/chat',
       type: 'private',
       roles: ALL_ROLES,
     },
   },
   condominium: {
-    list: { url: '/condominium', type: 'private', roles: ALL_ROLES },
-    findById: { url: '/condominium/:condominiumId', type: 'private', roles: ALL_ROLES },
-    create: { url: '/condominium', type: 'private', roles: ALL_ROLES },
-    update: { url: '/condominium/:condominiumId', type: 'private', roles: ALL_ROLES },
-    remove: { url: '/condominium/:condominiumId', type: 'private', roles: ALL_ROLES },
-    listUsers: { url: '/condominium/:condominiumId/users', type: 'private', roles: ALL_ROLES },
-    addUser: { url: '/condominium/:condominiumId/users', type: 'private', roles: ["sindico"] },
-    removeUser: { url: '/condominium/:condominiumId/users/:userId/:role', type: 'private', roles: ["sindico"] },
-    listAmenities: { url: '/condominium/:condominiumId/amenities', type: 'private', roles: ALL_ROLES },
-    findAmenity: { url: '/condominium/:condominiumId/amenities/:amenityId', type: 'private', roles: ALL_ROLES },
-    createAmenity: { url: '/condominium/:condominiumId/amenities', type: 'private', roles: ['sindico'] },
-    updateAmenity: { url: '/condominium/:condominiumId/amenities/:amenityId', type: 'private', roles: ['sindico'] },
-    removeAmenity: { url: '/condominium/:condominiumId/amenities/:amenityId', type: 'private', roles: ['sindico'] },
-    listSchedules: { url: '/condominium/:condominiumId/schedules', type: 'private', roles: ALL_ROLES },
-    createSchedule: { url: '/condominium/:condominiumId/schedules', type: 'private', roles: ['morador', 'sindico'] },
-    updateSchedule: { url: '/condominium/:condominiumId/schedules/:scheduleId', type: 'private', roles: ALL_ROLES },
-    deleteSchedule: { url: '/condominium/:condominiumId/schedules/:scheduleId', type: 'private', roles: ['admin'] },
+    list: { url: '/portal/condominium', type: 'private', roles: ALL_ROLES },
+    findById: { url: '/portal/condominium/:condominiumId', type: 'private', roles: ALL_ROLES },
+    create: { url: '/portal/condominium', type: 'private', roles: ALL_ROLES },
+    update: { url: '/portal/condominium/:condominiumId', type: 'private', roles: ALL_ROLES },
+    remove: { url: '/portal/condominium/:condominiumId', type: 'private', roles: ALL_ROLES },
+    listUsers: { url: '/portal/condominium/:condominiumId/users', type: 'private', roles: ALL_ROLES },
+    addUser: { url: '/portal/condominium/:condominiumId/users', type: 'private', roles: ["sindico"] },
+    removeUser: { url: '/portal/condominium/:condominiumId/users/:userId/:role', type: 'private', roles: ["sindico"] },
+    listAmenities: { url: '/portal/condominium/:condominiumId/amenities', type: 'private', roles: ALL_ROLES },
+    findAmenity: { url: '/portal/condominium/:condominiumId/amenities/:amenityId', type: 'private', roles: ALL_ROLES },
+    createAmenity: { url: '/portal/condominium/:condominiumId/amenities', type: 'private', roles: ['sindico'] },
+    updateAmenity: { url: '/portal/condominium/:condominiumId/amenities/:amenityId', type: 'private', roles: ['sindico'] },
+    removeAmenity: { url: '/portal/condominium/:condominiumId/amenities/:amenityId', type: 'private', roles: ['sindico'] },
+    listSchedules: { url: '/portal/condominium/:condominiumId/schedules', type: 'private', roles: ALL_ROLES },
+    createSchedule: { url: '/portal/condominium/:condominiumId/schedules', type: 'private', roles: ['morador', 'sindico'] },
+    updateSchedule: { url: '/portal/condominium/:condominiumId/schedules/:scheduleId', type: 'private', roles: ALL_ROLES },
+    deleteSchedule: { url: '/portal/condominium/:condominiumId/schedules/:scheduleId', type: 'private', roles: ['admin'] },
   },
   announcements: {
-    list: { url: '/announcements', type: 'private', roles: ALL_ROLES },
-    create: { url: '/announcements', type: 'private', roles: ['sindico', 'funcionario'] },
-    deactivate: { url: '/announcements/:announcementId/deactivate', type: 'private', roles: ['sindico', 'funcionario'] },
+    list: { url: '/portal/announcements', type: 'private', roles: ALL_ROLES },
+    create: { url: '/portal/announcements', type: 'private', roles: ['sindico', 'funcionario'] },
+    deactivate: { url: '/portal/announcements/:announcementId/deactivate', type: 'private', roles: ['sindico', 'funcionario'] },
   },
 } as const
 
@@ -86,7 +86,7 @@ export const acl = (route: AclRoute): preHandlerHookHandler => async (request, r
     }
   }
 
-  if (route.url === ACL.main.chat.url) {
+  if (route.url === ACL.llm.chat.url) {
     const requestedUserId = body?.userId
     if (requestedUserId !== undefined && authenticatedRequest.user?.userId !== requestedUserId) {
       return reply.code(403).send({ message: 'Usuario sem permissao' })

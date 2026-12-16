@@ -1,10 +1,10 @@
 import { type FastifyInstance, type FastifyReply } from 'fastify'
 import { z } from 'zod'
-import Services from '../services/index.ts'
-import { CondominiumServiceError } from '../services/condominium/index.ts'
-import { ACL, acl } from '../middleware/acl.ts'
-import { authenticate } from '../middleware/auth.ts'
-import type { Role } from '../auth/roles.ts'
+import Services from '../../services/index.ts'
+import { CondominiumServiceError } from '../../services/condominium/index.ts'
+import { ACL, acl } from '../../middleware/acl.ts'
+import { authenticate } from '../../middleware/auth.ts'
+import type { Role } from '../../auth/roles.ts'
 
 const Service = new Services()
 

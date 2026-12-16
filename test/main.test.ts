@@ -21,7 +21,7 @@ describe('rotas básicas e chat', () => {
   it('executa o chat com usuário e condomínio', async () => {
     const response = await app.inject({
       method: 'POST',
-      url: '/main/chat',
+      url: '/portal/llm/chat',
       headers: authHeaders(),
       payload: { question: 'Quero reservar a piscina', userId: 1, condominiumIds: [1] },
     })
@@ -34,7 +34,7 @@ describe('rotas básicas e chat', () => {
   it('encaminha o fuso horário local recebido do navegador ao chat', async () => {
     const response = await app.inject({
       method: 'POST',
-      url: '/main/chat',
+      url: '/portal/llm/chat',
       headers: authHeaders(),
       payload: {
         question: 'Quero reservar a piscina',
@@ -53,7 +53,7 @@ describe('rotas básicas e chat', () => {
   it('rejeita chat sem autenticação', async () => {
     const response = await app.inject({
       method: 'POST',
-      url: '/main/chat',
+      url: '/portal/llm/chat',
       payload: { question: 'Quero reservar a piscina', userId: 1, condominiumId: 1 },
     })
     expect(response.statusCode).toBe(401)
@@ -63,7 +63,7 @@ describe('rotas básicas e chat', () => {
   it('rejeita token sem roles', async () => {
     const response = await app.inject({
       method: 'POST',
-      url: '/main/chat',
+      url: '/portal/llm/chat',
       headers: {
         authorization: `Bearer ${app.jwt.sign({
           sub: 1,
@@ -83,7 +83,7 @@ describe('rotas básicas e chat', () => {
   it('rejeita consulta de condomínio fora dos vínculos do usuário autenticado', async () => {
     const response = await app.inject({
       method: 'POST',
-      url: '/main/chat',
+      url: '/portal/llm/chat',
       headers: authHeaders(),
       payload: { question: 'Aqui possui churrasqueira?', userId: 1, condominiumIds: [2] },
     })
@@ -95,7 +95,7 @@ describe('rotas básicas e chat', () => {
   it('não permite consultar usando o ID de outro usuário', async () => {
     const response = await app.inject({
       method: 'POST',
-      url: '/main/chat',
+      url: '/portal/llm/chat',
       headers: authHeaders(),
       payload: { question: 'Aqui possui churrasqueira?', userId: 2, condominiumIds: [1] },
     })
@@ -107,7 +107,7 @@ describe('rotas básicas e chat', () => {
   it('exige usuário e condomínio no chat', async () => {
     const response = await app.inject({
       method: 'POST',
-      url: '/main/chat',
+      url: '/portal/llm/chat',
       headers: authHeaders(),
       payload: { question: 'Quero reservar a piscina' },
     })

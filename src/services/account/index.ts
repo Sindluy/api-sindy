@@ -197,7 +197,7 @@ export class AccountService {
   }
 
   private async sendVerificationEmail(email: string, name: string, code: string): Promise<void> {
-    const verificationUrl = `${process.env.APP_URL || 'http://localhost:3001'}/user/verify?email=${encodeURIComponent(email)}&code=${code}`
+    const verificationUrl = `${process.env.APP_URL || 'http://localhost:3001'}/auth/verify?email=${encodeURIComponent(email)}&code=${code}`
     await this.emailService.send({
       to: email,
       subject: 'Verifique sua conta',
